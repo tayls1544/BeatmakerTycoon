@@ -1,0 +1,56 @@
+Now here's the prompt for implementing this game:
+
+---
+
+## Game Development Prompt for BeatMaker Tycoon
+
+**Create a text-based electronic music producer simulation game called "BeatMaker Tycoon" with the following specifications:**
+
+### Core Mechanics
+- **Turn-based monthly gameplay** where players manage an aspiring electronic music producer's career
+- **Genre selection system** with 8 electronic music genres (House, Tech House, Techno, Trance, Progressive House, Dubstep, Future Bass, Drum & Bass)
+- **Real record label progression** from underground collectives to industry giants like Spinnin' Records, Defected, Anjunabeats, Drumcode
+- **Resource management** including cash, reputation, skills, energy, and equipment
+- **Demo submission system** with realistic rejection rates (85-98% depending on label tier)
+
+### Game Progression
+- **Starting conditions**: $2000 budget, bedroom studio, basic laptop, 0 reputation
+- **Monthly action system**: Choose 3-4 actions per month from production, networking, skill development, business management
+- **Venue progression**: House parties → local clubs → festivals → headliner status
+- **Label tier system**: 5 tiers from independent ($0-500 advance) to major labels ($50k+ advances)
+
+### Addiction & Engagement Features
+- **Dopamine hit system**: Small wins (SoundCloud plays) to jackpot events (viral TikTok)
+- **Near-miss psychology**: "Almost signed" scenarios that keep players hoping
+- **Random luck events**: 1% monthly chance for breakthrough moments
+- **Progressive revelation**: Skills plateau, creating earned progression feeling
+
+### Humor & Character System
+- **Memorable NPCs**: Chad Wellington-Smythe (posh A&R), DJ Ego-Maniac, Karen from Accounts
+- **Funny rejection letters** from real labels with brutal honesty
+- **Genre-specific comedy**: Techno purists, trance spirituality, dubstep bros
+- **Equipment obsession humor**: Gear Acquisition Syndrome (GAS) scenarios
+
+### Challenge Elements
+- **Economic pressure**: Parents, relationships, bills create time pressure
+- **Industry obstacles**: Scam labels, bad contracts, equipment failures
+- **Skill walls**: Genre-specific challenges (house vocal mixing, techno arrangement)
+- **Moral dilemmas**: Ghost production offers, sample clearance issues, bad contracts
+
+### Technical Requirements
+- **Text-based interface** with clear monthly dashboard showing stats
+- **Save/load functionality** for different career paths
+- **Multiple victory conditions**: Commercial success, artistic recognition, festival headlines
+- **Replay value**: Different genres create completely different experiences
+
+### Tone & Style
+- **Realistic industry simulation** based on actual electronic music business
+- **Dark comedy** that makes failure funny rather than frustrating
+- **Authentic details** using real label names, industry events (ADE, WMC), genuine challenges
+- **Addictive progression** where "just one more month" keeps players engaged
+
+**The game should capture the authentic struggle of building a music career while being entertaining enough to keep players addicted to the journey from bedroom producer to superstar DJ.**
+
+---
+
+This prompt gives a developer everything needed to create BeatMaker Tycoon with the right balance of realism, humor, challenge, and addictive gameplay!
