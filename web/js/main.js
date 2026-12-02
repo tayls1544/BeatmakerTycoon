@@ -72,7 +72,7 @@ function renderHud() {
   hud.innerHTML = '';
   const pips = Array.from({ length: SLOTS_PER_WEEK }, (_, i) => `<i class="pip${i < s.slots ? ' on' : ''}"></i>`).join('');
   hud.append(
-    el('div', { class: 'stat wk' }, [el('span', { class: 'lab' }, `Week ${s.week}`), el('span', { class: 'pips', title: 'Time left this week', html: pips })]),
+    el('div', { class: 'stat wk' }, [el('span', { class: 'lab', title: 'Nominations close after week 52' }, `Week ${s.week}/52`), el('span', { class: 'pips', title: 'Time left this week', html: pips })]),
     el('div', { class: 'stat cash' + (s.debt ? ' debt' : '') }, s.debt ? `£${s.cash}  (owe £${s.debt})` : `£${s.cash}`),
     meter('Energy', s.energy, 'energy' + (s.energy < 25 ? ' low' : '')),
     meter('Cred', s.cred, 'cred'),
