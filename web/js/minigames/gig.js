@@ -28,7 +28,7 @@ const CRATE = {
   5: ['Hardcore from 1993', '170 BPM face-melter', 'Donk'],
 };
 const GENRE_ENERGY = { house: 3, techno: 4, dnb: 5, garage: 3, hiphop: 2, disco: 2, dubstep: 4, pop: 3 };
-const DELTA = [14, 4, -10, -20, -28];
+const DELTA = [10, 3, -10, -20, -28];
 const REACT = [
   ['Yes. That is the one. The whole room moves at once.', 'Perfect. Somebody whoops.', 'Bang on. A stranger points at you approvingly.'],
   ['Close enough. They go with it.', 'Not quite what they wanted, but nobody leaves.'],

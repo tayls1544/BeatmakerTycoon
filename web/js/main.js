@@ -20,6 +20,7 @@ const game = createGame({
   runMini: (cfg, g) => MINIS[cfg.type](cfg, g, overlay),
 });
 window.game = game; // handy for testing and for the curious
+window.__render = () => { game.refresh(); render(); };
 
 let busy = false;
 let lastArt = null;

@@ -11,7 +11,7 @@ export function newState(name = 'You') {
     name,
     week: 1,
     slots: SLOTS_PER_WEEK,
-    cash: 120,
+    cash: 80,
     debt: 0,
     energy: 100,
     cred: 0,
@@ -38,8 +38,8 @@ export function newState(name = 'You') {
   };
 }
 
-// xp 10 -> level 2, 40 -> 3, 90 -> 4, 160 -> 5 ... capped at 10
-export const level = (xp) => Math.min(10, 1 + Math.floor(Math.sqrt(xp / 10)));
+// xp 15 -> level 2, 60 -> 3, 135 -> 4, 240 -> 5, 375 -> 6 ... capped at 10
+export const level = (xp) => Math.min(10, 1 + Math.floor(Math.sqrt(xp / 15)));
 
 export function saveTo(storage, key, s) {
   try { storage.setItem(key, JSON.stringify(s)); } catch (e) { /* storage full or blocked */ }

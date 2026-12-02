@@ -7,6 +7,8 @@
 export const ROWS = ['kick', 'snare', 'hat', 'bass', 'stab'];
 export const ROW_NAMES = { kick: 'Kick', snare: 'Clap', hat: 'Hats', bass: 'Bass', stab: 'Synth' };
 export const STEPS = 16;
+export const GROOVE_MAX = 55;
+export const GEAR_MAX = 15;
 
 export const emptyPattern = () => Object.fromEntries(ROWS.map((r) => [r, Array(STEPS).fill(false)]));
 
@@ -36,8 +38,10 @@ export function scoreBeat(pattern, rules, opts = {}) {
   const total = ROWS.reduce((t, r) => t + (pattern[r] || []).filter(Boolean).length, 0);
   const fit = total === 0 ? 0 : (n ? sum / n : 1);
   const { level = 1, gear = 0, bonus = 0, rand = 0.5 } = opts;
-  const raw = fit * 72 + level * 1.5 + Math.min(12, gear) + bonus + (rand * 6 - 3);
-  return { score: Math.max(0, Math.min(100, Math.round(total === 0 ? 0 : raw))), fit, rows };
+  // The groove is worth up to 55. The rest is who you are and what you own.
+  const parts = { groove: Math.round(fit * GROOVE_MAX), skill: level * 3, gear: Math.min(GEAR_MAX, gear) + bonus };
+  const raw = parts.groove + parts.skill + parts.gear + (rand * 6 - 3);
+  return { score: Math.max(0, Math.min(100, Math.round(total === 0 ? 0 : raw))), fit, rows, parts };
 }
 
 // A pattern that follows the rules, degraded by `sloppiness` (0 = perfect).

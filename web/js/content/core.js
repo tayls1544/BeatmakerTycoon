@@ -145,6 +145,8 @@ export function rowFeedback(rows) {
   return Object.keys(names).filter((r) => rows[r] !== null && rows[r] !== undefined)
     .map((r) => `${names[r]} ${rows[r] >= 0.9 ? '🔥' : rows[r] >= 0.5 ? '😐' : '🥶'}`).join('  ·  ');
 }
+// Where the score came from, so a perfect pattern at a low level makes sense.
+export const scoreBreakdown = (r) => (r.parts ? `*Groove ${r.parts.groove}/55  ·  Skill +${r.parts.skill}  ·  Gear +${r.parts.gear}*${r.parts.groove >= 54 && r.score < 70 ? '\n*The pattern was spot on. Better scores now need more skill (make more beats) and better gear.*' : ''}` : '');
 
 // Build the config for a beat minigame.
 export function beatMini(s, g, { genre, title, client, lines = [], rules, explicit, start, bonus = 0, done }) {
@@ -161,6 +163,7 @@ export function beatMini(s, g, { genre, title, client, lines = [], rules, explic
     start: start || null,
     level: g.lvl('production'),
     gear: gearBonus(s) + (s.flags.studio_access && s.city === 'drizzleton' ? 3 : 0),
+    // (sequencer caps gear at 15)
     bonus: bonus + (s.flags.use_sample ? 8 : 0),
     done,
   };
@@ -193,7 +196,7 @@ export function refreshBoard(s, g) {
   s.board = board;
 }
 
-export const rentFor = (s) => (s.flags.moved_london ? 380 : s.act >= 2 ? 80 : 60);
+export const rentFor = (s) => (s.flags.moved_london ? 380 : s.act >= 2 ? 120 : 90);
 export const homeHub = () => 'home';
 
 export function failCheck(s) {
@@ -295,7 +298,7 @@ export const coreScenes = {
         : r.score >= 55 ? 'It is fine. It is a beat. It has the same relationship to a banger that a sandwich has to a wedding.'
         : r.score >= 40 ? 'It sounds like a washing machine with a grievance. But it is finished, which puts you ahead of most producers.'
         : 'You listen back. Then you lower the laptop lid slowly, the way you would cover something that had died.';
-      return `${verdict}\n\n**Score: ${r.score}/100**\n${rowFeedback(r.rows)}\n\n${track ? `Saved to your crate as *"${track.name}"*.` : 'You do not save it. Nobody must ever know.'}`;
+      return `${verdict}\n\n**Score: ${r.score}/100**\n${rowFeedback(r.rows)}\n${scoreBreakdown(r)}\n\n${track ? `Saved to your crate as *"${track.name}"*.` : 'You do not save it. Nobody must ever know.'}`;
     },
     choices: [{ t: 'Onwards', go: 'home' }],
   },
@@ -341,7 +344,7 @@ export const coreScenes = {
             genre: j.genre, title: j.title, client: j.client, lines: j.lines, rules: j.rules, explicit: j.explicit, start: job.pattern,
             done: (r) => {
               const pass = j.pass || 60;
-              const tier = r.score >= pass + 15 ? 'great' : r.score >= pass ? 'ok' : 'bad';
+              const tier = r.score >= pass + 12 ? 'great' : r.score >= pass ? 'ok' : 'bad';
               job.pattern = r.pattern;
               g.xp('production', 10 + Math.round(r.score / 10));
               g.flag('know_' + j.genre);
@@ -351,7 +354,7 @@ export const coreScenes = {
                 if (job.tries >= 3) { s.ctx.fired = true; g.add('cred', -3); s.jobs = s.jobs.filter((x) => x !== job); s.doneJobs.push(job.id); }
               } else {
                 g.add('cash', tier === 'great' ? Math.round(j.pay * 1.25) : j.pay);
-                g.add('cred', tier === 'great' ? (j.cred || 2) + 1 : (j.cred || 2));
+                g.add('cred', (j.cred === undefined ? 1 : j.cred) + (tier === 'great' ? 1 : 0));
                 s.jobs = s.jobs.filter((x) => x !== job); s.doneJobs.push(job.id);
                 g.count('jobs_done');
                 if (j.onDone) j.onDone(s, g, tier);
@@ -369,7 +372,7 @@ export const coreScenes = {
     text: (s) => {
       const j = jobs[s.ctx.job]; const { result: r, tier, fired } = s.ctx;
       const line = tier === 'great' ? j.great : tier === 'ok' ? j.ok : fired ? (j.fired || 'I have decided to go in a different direction. The direction is "someone else". Do not contact me again.') : j.bad;
-      return `${line}\n\n**Score: ${r.score}/100** (needed ${j.pass || 60})\n${rowFeedback(r.rows)}${tier === 'bad' && !fired ? '\n\n*Your pattern is saved. Tweak it and try again. Three strikes and they walk.*' : ''}`;
+      return `${line}\n\n**Score: ${r.score}/100** (needed ${j.pass || 60})\n${rowFeedback(r.rows)}\n${scoreBreakdown(r)}${tier === 'bad' && !fired ? '\n\n*Your pattern is saved. Tweak it and try again. Three strikes and they walk.*' : ''}`;
     },
     choices: (s) => [{ t: s.ctx.tier === 'bad' ? 'Back to the drawing board' : 'Invoice sent', go: (st) => jobs[st.ctx.job].after && st.ctx.tier !== 'bad' ? jobs[st.ctx.job].after : 'home' }],
   },

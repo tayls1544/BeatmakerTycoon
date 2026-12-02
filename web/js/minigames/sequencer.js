@@ -10,24 +10,28 @@ export function runBeat(cfg, g, overlay) {
     if (cfg.start) ROWS.forEach((r) => (cfg.start[r] || []).forEach((v, i) => { pattern[r][i] = !!v; }));
     let loop = null;
 
-    const cells = {};
-    const grid = el('div', { class: 'seq-grid' });
-    grid.append(el('div', { class: 'seq-label' }));
-    for (let i = 0; i < STEPS; i++) grid.append(el('div', { class: 'seq-num' + (i % 4 === 0 ? ' beat' : '') }, String(i + 1)));
-    ROWS.forEach((row) => {
-      grid.append(el('div', { class: 'seq-label' }, ROW_NAMES[row]));
-      cells[row] = [];
-      for (let i = 0; i < STEPS; i++) {
-        const b = el('button', { class: `seq-cell r-${row}` + (Math.floor(i / 4) % 2 ? ' alt' : '') + (pattern[row][i] ? ' on' : ''), 'data-row': row, 'data-step': i, 'aria-label': `${ROW_NAMES[row]} step ${i + 1}` });
-        b.addEventListener('click', () => {
-          pattern[row][i] = !pattern[row][i];
-          b.classList.toggle('on', pattern[row][i]);
-          if (pattern[row][i]) hit(row, i);
-        });
-        cells[row].push(b);
-        grid.append(b);
-      }
-    });
+    // Two halves of eight steps: side by side on a desktop, stacked on a phone.
+    const cells = Object.fromEntries(ROWS.map((r) => [r, []]));
+    const grid = el('div', { class: 'seq-halves' });
+    for (let half = 0; half < 2; half++) {
+      const h = el('div', { class: 'seq-grid' + (half ? ' second' : '') });
+      h.append(el('div', { class: 'seq-label' }));
+      for (let i = half * 8; i < half * 8 + 8; i++) h.append(el('div', { class: 'seq-num' + (i % 4 === 0 ? ' beat' : '') }, String(i + 1)));
+      ROWS.forEach((row) => {
+        h.append(el('div', { class: 'seq-label' }, ROW_NAMES[row]));
+        for (let i = half * 8; i < half * 8 + 8; i++) {
+          const b = el('button', { class: `seq-cell r-${row}` + (Math.floor(i / 4) % 2 ? ' alt' : '') + (pattern[row][i] ? ' on' : ''), 'data-row': row, 'data-step': i, 'aria-label': `${ROW_NAMES[row]} step ${i + 1}` });
+          b.addEventListener('click', () => {
+            pattern[row][i] = !pattern[row][i];
+            b.classList.toggle('on', pattern[row][i]);
+            if (pattern[row][i]) hit(row, i);
+          });
+          cells[row].push(b);
+          h.append(b);
+        }
+      });
+      grid.append(h);
+    }
 
     const playBtn = el('button', { class: 'btn', id: 'seq-play' }, '▶ Play');
     const stop = () => { if (loop) { loop.stop(); loop = null; } playBtn.textContent = '▶ Play'; grid.querySelectorAll('.now').forEach((n) => n.classList.remove('now')); };
@@ -55,7 +59,7 @@ export function runBeat(cfg, g, overlay) {
     const brief = el('div', { class: 'brief' });
     const head = el('div', { class: 'brief-head' });
     if (cfg.client) head.append(portraitFor(cfg.client, g));
-    head.append(el('div', {}, [el('h2', {}, cfg.title), el('div', { class: 'dim' }, `${cfg.bpm} BPM  ·  your gear and skill add +${Math.round(cfg.level * 1.5 + Math.min(12, cfg.gear) + cfg.bonus)}`)]));
+    head.append(el('div', {}, [el('h2', {}, cfg.title), el('div', { class: 'dim' }, `${cfg.bpm} BPM  ·  groove is worth 55  ·  your skill adds +${cfg.level * 3}, your gear +${Math.min(15, cfg.gear) + cfg.bonus}`)]));
     brief.append(head);
     cfg.lines.forEach((ln) => brief.append(el('p', {}, ln)));
     if (cfg.sheet) {
@@ -66,7 +70,7 @@ export function runBeat(cfg, g, overlay) {
       brief.append(el('p', { class: 'dim' }, 'No cheat sheet for this one. Use your ears, or buy the sheet at Wax Lyrical. After you bounce, each part is marked 🔥 right, 😐 close or 🥶 off.'));
     }
 
-    const box = el('div', { class: 'mini seq' }, [brief, el('div', { class: 'seq-wrap' }, [grid]), el('div', { class: 'row' }, [playBtn, clearBtn, doneBtn])]);
+    const box = el('div', { class: 'mini seq' }, [brief, grid, el('div', { class: 'row' }, [playBtn, clearBtn, doneBtn])]);
     overlay.innerHTML = '';
     overlay.append(box);
     overlay.classList.add('show');

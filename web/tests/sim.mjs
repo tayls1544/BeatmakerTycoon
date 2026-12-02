@@ -23,7 +23,8 @@ let maxAct = {};
 
 function play(seed) {
   const rnd = rng(seed);
-  const skill = rnd();                   // 0 = hopeless, 1 = excellent
+  const tourist = seed % 2 === 0;        // half the runs cannot fail, to reach late content
+  const skill = tourist ? 0.55 + rnd() * 0.45 : rnd();     // 0 = hopeless, 1 = excellent
   const greed = rnd();                   // appetite for dodgy money
   const runMini = async (cfg) => {
     if (cfg.type === 'beat') {
@@ -43,6 +44,7 @@ function play(seed) {
   return (async () => {
     for (let step = 0; step < MAX_STEPS; step++) {
       const cur = g.cur; const s = g.s; const sc = content.scenes[cur.id];
+      if (tourist) { s.burnout = 0; s.rentStrikes = 0; s.counters.scandal = 0; s.soul = Math.max(s.soul, 30); if (s.cash < 600) s.cash = 600; s.debt = 0; s.energy = Math.max(s.energy, 60); for (const k of ['production', 'djing', 'schmooze', 'mixing']) s.xp[k] = Math.max(s.xp[k], 400); s.cred = Math.max(s.cred, Math.min(75, s.week * 4)); s.hype = Math.max(s.hype, Math.min(60, s.week * 3)); }
       visited.add(cur.id);
       maxAct[s.act] = (maxAct[s.act] || 0);
       if (cur.art && !arts.has(cur.art)) problems.add(`missing art "${cur.art}" (scene ${cur.id})`);
@@ -51,7 +53,7 @@ function play(seed) {
       for (const k of ['cash', 'debt', 'energy', 'cred', 'hype', 'soul', 'week', 'slots']) if (!Number.isFinite(s[k])) problems.add(`${k} is ${s[k]} in ${cur.id}`);
       if (s.slots < 0) problems.add(`negative slots in ${cur.id}`);
       s.inv.forEach((i) => { if (!content.items[i]) problems.add(`unknown item ${i}`); });
-      if (sc.ending) { endings[cur.id] = (endings[cur.id] || 0) + 1; (weeksAt[cur.id] = weeksAt[cur.id] || []).push(s.week); return { s, end: cur.id }; }
+      if (sc.ending) { endings[cur.id] = (endings[cur.id] || 0) + 1; (weeksAt[cur.id] = weeksAt[cur.id] || []).push(s.week); return { s, end: cur.id, tourist }; }
       const open = cur.choices.map((c, i) => ({ c, i })).filter((x) => !x.c.reason);
       if (!open.length) { problems.add(`softlock in ${cur.id} (week ${s.week})`); return { s, end: 'softlock' }; }
       // a slightly sensible bot: avoid burning out, sleep when out of time
@@ -75,14 +77,14 @@ const results = [];
 for (let i = 1; i <= RUNS; i++) results.push(await play(i * 7919));
 
 const by = {};
-results.forEach((r) => { by[r.end] = (by[r.end] || 0) + 1; });
+results.forEach((r) => { const k = (r.tourist ? 'tourist ' : 'honest  ') + r.end; by[k] = (by[k] || 0) + 1; });
 const acts = {};
 results.forEach((r) => { acts[r.s.act] = (acts[r.s.act] || 0) + 1; });
 const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0);
 
 console.log(`\n${RUNS} runs\n`);
 console.log('How runs ended:');
-Object.entries(by).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log(`  ${k.padEnd(18)} ${String(v).padStart(4)}  ${weeksAt[k] ? `(avg week ${avg(weeksAt[k])})` : ''}`));
+Object.entries(by).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log(`  ${k.padEnd(30)} ${String(v).padStart(4)}  `));
 console.log('\nFurthest act reached:', Object.entries(acts).map(([a, n]) => `act ${a}: ${n}`).join(', '));
 const unvisited = Object.keys(content.scenes).filter((id) => !visited.has(id));
 console.log(`\nScenes: ${Object.keys(content.scenes).length}, never reached: ${unvisited.length}`);

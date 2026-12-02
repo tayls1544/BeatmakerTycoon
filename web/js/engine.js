@@ -111,7 +111,7 @@ export function createGame({ content, runMini, rng = Math.random, storage = null
     s.slots = SLOTS_PER_WEEK;
     g.add('energy', g.is('hungover') ? 20 : 45);
     g.flag('hungover', false);
-    if (s.hype > 15) g.add('hype', -1);
+    if (s.hype > 15) g.add('hype', s.hype > 40 ? -2 : -1);   // fame fades if you stop feeding it
 
     // delayed consequences that are now due
     const due = s.later.filter((l) => l.week <= s.week);

@@ -21,7 +21,7 @@ export const act1Scenes = {
   // ---- opening -------------------------------------------------------
   intro: {
     art: 'bedroom', title: 'ACT 1: THE BEDROOM',
-    text: (s) => `Drizzleton. A town twinned with nowhere, because nowhere declined.\n\nYou are **${s.name}**: bedroom producer, future legend, current owner of £120 and a copy of BeatStation whose free trial ended in 2019.\n\nTonight you finished a track. You uploaded it. It has been live for six hours and has four plays. You are three of them.`,
+    text: (s) => `Drizzleton. A town twinned with nowhere, because nowhere declined.\n\nYou are **${s.name}**: bedroom producer, future legend, current owner of £80 and a copy of BeatStation whose free trial ended in 2019.\n\nTonight you finished a track. You uploaded it. It has been live for six hours and has four plays. You are three of them.`,
     choices: [{ t: 'Refresh the page', go: 'intro2' }],
   },
   intro2: {
@@ -32,7 +32,7 @@ export const act1Scenes = {
   intro3: {
     art: 'kitchen', who: 'mum',
     enter: (s, g) => goal(g, 'Earn some money. Darren at Vape Nation wants "someone who does music".'),
-    text: '"Lovely song, sweetheart. Very... busy." Mum puts the kettle on, which means a Talk.\n\n"Now. You\'re twenty-four. I\'m not charging you what your cousin Dean pays, but it\'s **£60 rent every four weeks** from now on, and I want it in the biscuit tin."\n\n"Darren at the vape shop was asking if I knew anyone who *does music*. I said you do something on the computer. Go and see him."',
+    text: '"Lovely song, sweetheart. Very... busy." Mum puts the kettle on, which means a Talk.\n\n"Now. You\'re twenty-four. I\'m not charging you what your cousin Dean pays, but it\'s **£90 rent every four weeks** from now on, and I want it in the biscuit tin."\n\n"Darren at the vape shop was asking if I knew anyone who *does music*. I said you do something on the computer. Go and see him."',
     choices: [
       { t: '"I\'m an artist, Mum."', go: 'intro4' },
       { t: '"...Is the vape shop hiring?"', go: 'intro4' },
@@ -40,7 +40,7 @@ export const act1Scenes = {
   },
   intro4: {
     art: 'kitchen', who: 'mum',
-    text: '"You\'re whatever pays £60, love."\n\nShe hands you a tea. It is perfect. It is always perfect. This is the only reliable thing in your life.\n\n*Each week you get three blocks of time. Making music, working and gigging all cost time and energy. Run out of energy and keep pushing, and you will burn out. When you are done for the week, go home and call it a week.*',
+    text: '"You\'re whatever pays £90, love."\n\nShe hands you a tea. It is perfect. It is always perfect. This is the only reliable thing in your life.\n\n*Each week you get three blocks of time. Making music, working and gigging all cost time and energy. Run out of energy and keep pushing, and you will burn out. When you are done for the week, go home and call it a week.*\n\n*Nominations for the Golden Kick Drum Awards close in week 52. You have one year.*',
     choices: [{ t: 'Drink the tea. Begin the legend.', go: 'home' }],
   },
 
@@ -121,7 +121,7 @@ export const act1Scenes = {
   klaus_vinyl: { art: 'records', who: 'klaus', text: '"This one has no label. No name. One perfect drum break. I do not know who made it." He slides it over.\n\n"Sample it if you like. But somebody, somewhere, owns that break. They always do. And they always find out *after* it is a hit."\n\n*You can now switch the Mystery Break on when making a beat. +8 quality. Consequences: pending.*', choices: [{ t: 'It will probably be fine', go: 'klaus' }] },
   klaus_listen: {
     art: 'records', who: 'klaus',
-    enter: (s, g) => { const best = Math.max(...s.tracks.filter((t) => t.genre === 'techno').map((t) => t.score)); s.ctx = { best }; if (best >= 70) { g.flag('klaus_respect'); g.add('cred', 5); g.xp('schmooze', 8); } },
+    enter: (s, g) => { const best = Math.max(...s.tracks.filter((t) => t.genre === 'techno').map((t) => t.score)); s.ctx = { best }; if (best >= 70) { g.flag('klaus_respect'); g.add('cred', 3); g.xp('schmooze', 8); } },
     text: (s) => (s.ctx.best >= 70
       ? 'Klaus puts on the shop headphones. He closes his eyes. For three minutes he does not move. A customer tries to pay and is ignored.\n\nHe takes the headphones off.\n\n"No melody. No clap. No joy." A long pause. "It is *good*."\n\nHe writes something on a scrap of sleeve. "If you ever go to Berlin, to Bergwerk, the man on the door will ask who you came to see. The answer is **Helga Hertz**. Say nothing else."'
       : 'Klaus listens for eleven seconds and removes the headphones as if they were damp.\n\n"I can hear you *trying to be liked*. Come back when you have stopped." (He wants techno scoring 70 or more.)'),
@@ -133,7 +133,7 @@ export const act1Scenes = {
       s.ctx = { first: !s.flags.met_sarah };
       if (!s.flags.met_sarah) { g.flag('met_sarah'); g.give('sheet_house'); g.xp('schmooze', 6); return null; }
       if (!s.flags.studio_known && s.doneJobs.includes('vape_jingle') && g.n('gigs') >= 1) return 'sarah_studio';
-      if (s.flags.studio_known && !s.flags.london && s.cred >= 25 && g.best() >= 68) return 'sarah_london';
+      if (s.flags.studio_known && !s.flags.london && s.cred >= 30 && g.best() >= 68) return 'sarah_london';
       return null;
     },
     text: (s, g) => (s.ctx.first
@@ -154,7 +154,7 @@ export const act1Scenes = {
     art: 'records', who: 'sarah',
     text: (s, g) => (!s.doneJobs.includes('vape_jingle') ? '"Do the paid thing first. Even if it\'s a vape jingle. *Especially* if it\'s a vape jingle. Nobody tells you this, but ninety percent of music careers are built on jingles and lies."'
       : g.n('gigs') < 1 ? '"Play out. Anywhere. A pub, a wedding, a car park. You learn more from one empty dancefloor than a year of tutorials. Make a beat first so you\'ve got a demo to hand over."'
-      : !s.flags.london ? `"You're doing it right. Keep stacking credits. When your name means something round here and you've got one properly good track, we'll talk about London." *(Cred 25+ and a track scoring 68+. You have cred ${s.cred} and a best of ${g.best()}.)*`
+      : !s.flags.london ? `"You're doing it right. Keep stacking credits. When your name means something round here and you've got one properly good track, we'll talk about London." *(Cred 30+ and a track scoring 68+. You have cred ${s.cred} and a best of ${g.best()}.)*`
       : '"You know what to do now. Go and be a nuisance in London. Read the contracts."'),
     choices: [{ t: 'Thanks, Sarah', fx: (s, g) => g.xp('schmooze', 2), go: 'records' }],
   },
@@ -223,7 +223,7 @@ export const act1Scenes = {
           done: (r) => {
             g.flag('gig_week', s.week); g.count('gigs'); g.xp('djing', 12 + Math.round(r.score / 10));
             const pay = r.score >= 40 ? 40 : 20;
-            g.add('cash', pay); g.add('cred', r.score >= 75 ? 3 : r.score >= 50 ? 2 : 0); g.add('hype', r.score >= 75 ? 4 : r.score >= 50 ? 2 : 0);
+            g.add('cash', pay); g.add('cred', r.score >= 75 ? 2 : r.score >= 50 ? 1 : 0); g.add('hype', r.score >= 75 ? 3 : r.score >= 50 ? 1 : 0);
             if (r.score >= 55 && !s.flags.brad_done) g.flag('brad_waiting');
             if (r.score >= 55 && !s.flags.ego_offer) g.flag('ego_jealous');
             s.ctx = { gig: r, pay };
@@ -261,7 +261,7 @@ export const act1Scenes = {
   ego_offer: {
     art: 'pub', who: 'ego',
     enter: (s, g) => { g.flag('ego_offer'); },
-    text: 'DJ Ego-Maniac takes his sunglasses off. You did not know they came off.\n\n"Alright. I heard your set. It was fine. Whatever. Look." He leans in. He smells of Lynx and ambition.\n\n"I\'ve got a label in Leeds sniffing around, and I need a track by next month. I haven\'t got *time* to make one, I\'m too busy being a brand. You make it. I put my name on it. **Two hundred and fifty quid, cash.** Nobody ever knows."\n\n*That is four months of Mum\'s rent. It is also your work with his face on it.*',
+    text: 'DJ Ego-Maniac takes his sunglasses off. You did not know they came off.\n\n"Alright. I heard your set. It was fine. Whatever. Look." He leans in. He smells of Lynx and ambition.\n\n"I\'ve got a label in Leeds sniffing around, and I need a track by next month. I haven\'t got *time* to make one, I\'m too busy being a brand. You make it. I put my name on it. **Two hundred and fifty quid, cash.** Nobody ever knows."\n\n*That is nearly three months of Mum\'s rent. It is also your work with his face on it.*',
     choices: (s, g) => [
       { t: '"Deal. Cash up front."  (take the ghost job)', fx: () => { g.add('cash', 125); takeJob(s, g, 'ghost_ego'); g.add('soul', -4); }, go: 'ego_yes' },
       { t: '"My name goes on my music."', fx: () => { g.add('soul', 5); g.flag('ego_refused'); }, go: 'ego_no' },
@@ -321,7 +321,7 @@ export const act1Scenes = {
       { t: 'Take the tea order', if: () => !s.flags.studio_hired, slots: 1, energy: 10, fx: () => g.flag('met_gaz'), go: 'tea1' },
       {
         t: '🧹 Work a shift  (2 time blocks, £70)', if: () => s.flags.studio_hired, slots: 2, energy: 30,
-        fx: () => { g.add('cash', 70); g.xp('mixing', 14); g.count('shifts'); g.add('cred', 1); },
+        fx: () => { g.add('cash', 70); g.xp('mixing', 14); g.count('shifts'); if (g.n('shifts') <= 6) g.add('cred', 1); },
         go: () => (g.n('shifts') === 1 ? 'shift_mc' : g.n('shifts') === 2 ? 'shift_chad' : g.n('shifts') === 3 ? 'shift_key' : 'shift_generic'),
       },
       { t: 'Chat to the woman doing the books', if: () => s.flags.studio_hired && g.n('shifts') >= 2, go: 'karen' },
@@ -367,7 +367,7 @@ export const act1Scenes = {
     art: 'studio', who: 'gaz',
     enter: (s, g) => {
       const ok = g.n('tea_ok'); s.counters.tea_ok = 0; s.ctx = { ok };
-      if (ok === 3) { g.flag('studio_hired'); g.add('cred', 3); g.xp('schmooze', 6); goal(g, 'Work shifts at Soggy Bottom. Build your name: commissions, gigs, good tracks.'); }
+      if (ok === 3) { g.flag('studio_hired'); g.add('cred', 2); g.xp('schmooze', 6); goal(g, 'Work shifts at Soggy Bottom. Build your name: commissions, gigs, good tracks.'); }
     },
     text: (s) => (s.ctx.ok === 3
       ? 'Gaz sips. Delphine sips, lemon-free and unobserved. Animal knocks his over immediately. It lands on the snare.\n\n"...Huh." Gaz looks at you properly for the first time. "Nobody gets Animal\'s right. Start Monday. **Seventy quid a shift.** Don\'t touch the bucket."'
@@ -401,7 +401,7 @@ export const act1Scenes = {
   shift_chad2: { art: 'studio', who: 'gaz', text: 'Chad listens to the band for one verse, says "charming, like a car boot sale" and leaves.\n\nGaz watches the Range Rover go. "That man signed four acts off this desk. Dropped three before the album came out. The fourth owes him money for the rest of her life."\n\n"If you ever sit across a table from him: read *everything*."', choices: [{ t: 'Noted', go: 'studio' }] },
   shift_key: {
     art: 'studio', who: 'gaz',
-    enter: (s, g) => { g.flag('studio_access'); g.add('cred', 3); },
+    enter: (s, g) => { g.flag('studio_access'); g.add('cred', 2); },
     text: 'End of your third shift. You have fixed a patch bay, talked a guitarist down from a ninth overdub and found out what is in the bucket (rain; the roof; do not go on the roof).\n\nGaz tosses you a key on a hot tub keyring.\n\n"Live room\'s free after ten most nights. Proper monitors. Proper desk. Don\'t eat in there."\n\n*Studio access: +3 to every beat you make while you are in Drizzleton.*',
     choices: [{ t: 'A key! To a studio!', go: 'studio' }],
   },
@@ -446,7 +446,7 @@ export const act1Extra = {
 // The ghost job lives here because it is story, not board.
 export const act1Jobs = {
   ghost_ego: {
-    title: 'Ghost track for DJ Ego-Maniac', client: 'ego', genre: 'house', pay: 125, weeks: 4, pass: 60, cred: 0,
+    title: 'Ghost track for DJ Ego-Maniac', client: 'ego', genre: 'house', pay: 125, weeks: 4, pass: 55, cred: 0,
     lines: ['"House. Big. Obvious. It should sound like me walking into a room."', '*Your name will not be on this.*'],
     great: 'He listens with his eyes closed, nodding, already practising how he will describe making it.\n\n"Yeah. That\'s me. That\'s *so* me. I really found something in the studio that day." He hands over the rest. "We never met."',
     ok: '"It\'ll do. I\'ll say the mix was a creative choice." He hands over the rest of the cash without looking at you.',
