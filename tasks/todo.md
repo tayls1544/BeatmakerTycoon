@@ -46,3 +46,18 @@ Plan approved 2026-12-02. The Python terminal game is left untouched as legacy; 
 - The Collabspot credit on the ending screen is plain text; it needs the real URL to become a link.
 - Not deployed anywhere. GitHub Pages pointed at `web/` would do it.
 - Balance after real playtests: the bots say a year is generous; a human may disagree.
+
+---
+
+# Visual overhaul (Dec 2026)
+
+- [x] Painted scene images with a fallback to the drawn art (`web/art/manifest.json`)
+- [x] Placeholder scenes and portraits cut from the Act 1 concept sheet (`web/tools/crop-concepts.py`)
+- [x] New layout: scene on top, dialogue below, comic palette
+- [x] Clickable hotspots matched to the current choices
+- [x] Renames to match the art: The King's Arms, Drizzleton Vape Planet, Drizzleton Studios / The Wire Room, Mike, plus a Phone Shack scene with cousin Dean
+- [x] Art brief for the remaining scenes (`web/art/BRIEF.md`)
+- [ ] Full-size bedroom and kitchen: received in chat only, need uploading as files
+
+## Review
+The game now shows painted art where it has it and the old drawings elsewhere. Adding a scene means dropping an image into `web/art/scenes/` and listing it, with its hotspots, in the manifest; no code changes. Six Act 1 scenes and five portraits are crops from the concept sheet, so they are soft and have labels painted in until they are replaced. Tests pass. Checked in Chromium at desktop and phone sizes: hotspots open the right places, there are no console errors, and scenes without images still draw.

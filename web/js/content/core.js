@@ -89,12 +89,13 @@ export const items = {
 // Portrait parameters are read by art.js.
 export const chars = {
   mum: { name: 'Mum', skin: '#e8b796', hair: '#8a5a3c', style: 'bob', top: '#c96f8e' },
-  darren: { name: 'Darren', role: 'Vape Nation', skin: '#f0c8a8', hair: '#3a3a3a', style: 'cap', top: '#39c06e', acc: 'vape' },
-  kev: { name: 'Big Kev', role: 'Landlord, The Rusty Anchor', skin: '#e3a98a', hair: '#777', style: 'bald', top: '#444', acc: 'beard' },
+  darren: { name: 'Darren', role: 'Drizzleton Vape Planet', skin: '#f0c8a8', hair: '#3a3a3a', style: 'cap', top: '#39c06e', acc: 'vape' },
+  kev: { name: 'Big Kev', role: 'Landlord, The King\'s Arms', skin: '#e3a98a', hair: '#777', style: 'bald', top: '#444', acc: 'beard' },
   ego: { name: 'DJ Ego-Maniac', role: 'Resident DJ', skin: '#f2cdb0', hair: '#f5e642', style: 'spike', top: '#e23b6d', acc: 'shades' },
   klaus: { name: 'Klaus the Purist', role: 'Wax Lyrical Records', skin: '#eed3bf', hair: '#111', style: 'flat', top: '#111', acc: 'glasses' },
   sarah: { name: "Sarah 'Vinyl' Chen", role: 'Producer', skin: '#edc9a2', hair: '#1c1c2e', style: 'long', top: '#3d7fd9' },
-  gaz: { name: 'Gaz', role: 'Soggy Bottom Studios', skin: '#dba98c', hair: '#6b4a2a', style: 'mullet', top: '#7a5c3a', acc: 'beard' },
+  mike: { name: 'Mike', role: 'Drizzleton Studios, The Wire Room', skin: '#7a4a2e', hair: '#c9a24a', style: 'cap', top: '#2a2a32', acc: 'beard' },
+  dean: { name: 'Cousin Dean', role: 'Team Leader, Phone Shack', skin: '#e9bfa0', hair: '#3a2a1a', style: 'cap', top: '#2a4f9a', acc: 'beard' },
   brad: { name: "Brad 'The Algorithm'", role: 'Manager (self-described)', skin: '#f3cfb5', hair: '#c9a36a', style: 'slick', top: '#2b2b40', acc: 'headset' },
   karen: { name: 'Karen from Accounts', role: 'Accountant', skin: '#e9bfa0', hair: '#a8492f', style: 'bob', top: '#5a6b7d', acc: 'glasses' },
   chad: { name: 'Chad Wellington-Smythe', role: 'A&R, Megalith Records', skin: '#f5d6c0', hair: '#d9b56c', style: 'slick', top: '#1d2f55', acc: 'cravat' },

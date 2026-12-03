@@ -3,7 +3,7 @@
 import { createGame } from './engine.js';
 import { content } from './content/index.js';
 import { sceneArt } from './art.js';
-import { el, rich, portraitFor } from './dom.js';
+import { el, rich, portraitFor, artManifest } from './dom.js';
 import { sfx, ac, isMuted, setMuted } from './audio.js';
 import { runBeat } from './minigames/sequencer.js';
 import { runGig } from './minigames/gig.js';
@@ -53,12 +53,54 @@ function muteButton() {
 }
 
 // ---- rendering -------------------------------------------------------
+// Painted image if the manifest has one, else the code-drawn SVG.
 function setArt(key) {
   if (key === lastArt) return;
   lastArt = key;
   const a = $('art');
-  a.innerHTML = sceneArt(key);
-  a.classList.remove('fade'); void a.offsetWidth; a.classList.add('fade');
+  const pic = artManifest.scenes[key];
+  a.innerHTML = '';
+  a.className = pic ? 'painted' : 'drawn';
+  if (pic) {
+    const img = el('img', { src: `art/scenes/${pic.file}`, alt: '' });
+    img.onerror = () => { a.className = 'drawn'; a.innerHTML = sceneArt(key); };
+    img.onload = () => a.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
+    a.append(img);
+  } else a.innerHTML = sceneArt(key);
+  a.append(el('div', { id: 'hotspots' }));
+  void a.offsetWidth; a.classList.add('fade');
+}
+
+// Clickable things in the scene, matched to whatever choices are on offer right now.
+function renderHotspots(cur) {
+  const layer = $('hotspots');
+  if (!layer) return;
+  layer.innerHTML = '';
+  const pic = artManifest.scenes[cur.art];
+  if (!pic || !pic.hotspots || content.scenes[cur.id].ending) return;
+  for (const h of pic.hotspots) {
+    let i = -1;
+    if (h.choice) {
+      const re = new RegExp(h.choice, 'i');
+      i = cur.choices.findIndex((c) => re.test(c.t));
+      if (i < 0) continue;
+    } else if (h.action === 'goal') {
+      if (!game.s.flags.goal) continue;
+    } else continue;
+    const c = cur.choices[i];
+    const spot = el('button', {
+      class: 'hotspot' + (pic.labelled ? ' bare' : '') + (c && c.reason ? ' locked' : ''),
+      style: `left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%`,
+      title: c && c.reason ? `${h.label}: ${c.reason}` : h.label,
+      'aria-label': h.label,
+    }, pic.labelled ? [] : [el('span', { class: 'chip' }, ['🔍 ', h.label])]);
+    spot.addEventListener('click', () => {
+      if (h.action === 'goal') return toast(`📋 The Plan: ${game.s.flags.goal}`, 'info', 5000);
+      if (c.reason) return toast(`${h.label}: ${c.reason}`, 'bad', 3000);
+      choose(i);
+    });
+    layer.append(spot);
+  }
 }
 
 function meter(label, value, cls) {
@@ -115,6 +157,7 @@ function render() {
   const cur = game.cur;
   const sc = content.scenes[cur.id];
   setArt(cur.art);
+  renderHotspots(cur);
   renderHud();
   renderFoot();
 
@@ -239,4 +282,9 @@ document.addEventListener('keydown', (e) => {
   if (n >= 1 && n <= 9) choose(n - 1);
 });
 
-showTitle();
+// Load the art list, then start. Without it the game still runs on drawn art.
+fetch('art/manifest.json')
+  .then((r) => (r.ok ? r.json() : {}))
+  .then((m) => { Object.assign(artManifest.scenes, m.scenes || {}); artManifest.portraits.push(...(m.portraits || [])); })
+  .catch(() => {})
+  .finally(showTitle);

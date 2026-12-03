@@ -1,14 +1,15 @@
 // Acts 1 and 2: Drizzleton. Bedroom, vape shop, record shop, pawn shop,
-// the pub, Soggy Bottom Studios, and the first taste of the dark side.
+// the pub, Drizzleton Studios, and the first taste of the dark side.
 
 import { items, takeJob, addLocations, addWeekHook, gearBonus } from './core.js';
 
 addLocations(
-  { id: 'vape', city: 'drizzleton', icon: '💨', name: 'Vape Nation' },
+  { id: 'vape', city: 'drizzleton', icon: '💨', name: 'Drizzleton Vape Planet' },
+  { id: 'phoneshack', city: 'drizzleton', icon: '📱', name: 'Phone Shack' },
   { id: 'records', city: 'drizzleton', icon: '💿', name: 'Wax Lyrical Records' },
   { id: 'pawn', city: 'drizzleton', icon: '🏪', name: 'Cash Regrettors' },
-  { id: 'pub', city: 'drizzleton', icon: '🍺', name: 'The Rusty Anchor' },
-  { id: 'studio', city: 'drizzleton', icon: '🎚️', name: 'Soggy Bottom Studios', if: (s) => s.flags.studio_known },
+  { id: 'pub', city: 'drizzleton', icon: '🍺', name: 'The King\'s Arms' },
+  { id: 'studio', city: 'drizzleton', icon: '🎚️', name: 'Drizzleton Studios', if: (s) => s.flags.studio_known },
 );
 
 const goal = (g, t) => g.flag('goal', t);
@@ -31,7 +32,7 @@ export const act1Scenes = {
   },
   intro3: {
     art: 'kitchen', who: 'mum',
-    enter: (s, g) => goal(g, 'Earn some money. Darren at Vape Nation wants "someone who does music".'),
+    enter: (s, g) => goal(g, 'Earn some money. Darren at Vape Planet wants "someone who does music".'),
     text: '"Lovely song, sweetheart. Very... busy." Mum puts the kettle on, which means a Talk.\n\n"Now. You\'re twenty-four. I\'m not charging you what your cousin Dean pays, but it\'s **£90 rent every four weeks** from now on, and I want it in the biscuit tin."\n\n"Darren at the vape shop was asking if I knew anyone who *does music*. I said you do something on the computer. Go and see him."',
     choices: [
       { t: '"I\'m an artist, Mum."', go: 'intro4' },
@@ -63,11 +64,11 @@ export const act1Scenes = {
   mum_tea: { art: 'kitchen', who: 'mum', text: 'She makes the tea. You drink the tea. For ninety seconds, nothing is wrong with anything.', choices: [{ t: 'Thanks, Mum', go: 'home' }] },
   mum_loan: { art: 'kitchen', who: 'mum', text: 'She gets the biscuit tin down without a word and counts out fifty pounds in fivers, slowly, so you can feel each one.\n\n"That\'s a loan. Not a *loan* loan. A *mum* loan. They\'re worse."', choices: [{ t: 'You feel about nine years old', go: 'home' }] },
 
-  // ---- Vape Nation ---------------------------------------------------
+  // ---- Vape Planet ---------------------------------------------------
   vape: {
     art: 'vape', who: 'darren',
     text: (s) => (!s.flags.met_darren
-      ? 'Vape Nation. A shop the size of a wardrobe, inside a cloud the size of a weather system. Somewhere in the mango-scented fog, a man in a snapback is restocking something called "Unicorn Milk".\n\n"Alright! You\'re the music one? Your mum said. I need a **jingle**, mate. For the telly screen. Something that says *flavour*. Something that says *up to 600 puffs*. Forty quid."'
+      ? 'Vape Planet. A shop the size of a wardrobe, inside a cloud the size of a weather system. Somewhere in the mango-scented fog, a man in a snapback is restocking something called "Unicorn Milk".\n\n"Alright! You\'re the music one? Your mum said. I need a **jingle**, mate. For the telly screen. Something that says *flavour*. Something that says *up to 600 puffs*. Forty quid."'
       : s.jobs.some((j) => j.id === 'vape_jingle') ? '"How\'s my jingle coming? No rush. Well. Some rush. The screen\'s just showing the Windows logo at the minute."'
       : '"Here we go! Drizzleton\'s Hans Zimmer. Fancy a Tropical Thunder? Four quid. It\'s mostly caffeine and a thing that\'s banned in Norway."'),
     choices: (s, g) => [
@@ -78,15 +79,35 @@ export const act1Scenes = {
   },
   vape_brief: {
     art: 'vape', who: 'darren',
-    text: '"Lovely. I\'ve written down what I want." He hands you a till receipt with biro on the back.\n\n"Kick drum like a heartbeat. Clap. That synth sound, three notes: *Vape. Nay. Shun.* And NO hi-hats. They sound like a leak, and in this trade that\'s bad for business."\n\n*New commission. Work on it from your bedroom. Read the brief: the client is always right, especially when they are wrong.*',
+    text: '"Lovely. I\'ve written down what I want." He hands you a till receipt with biro on the back.\n\n"Kick drum like a heartbeat. Clap. That synth sound, three notes: *Vape. Pla. Net.* And NO hi-hats. They sound like a leak, and in this trade that\'s bad for business."\n\n*New commission. Work on it from your bedroom. Read the brief: the client is always right, especially when they are wrong.*',
     choices: [{ t: 'Pocket the receipt', go: 'map' }],
   },
   vape_done: {
     art: 'vape', who: 'darren',
-    enter: (s, g) => { g.flag('kev_intro'); goal(g, 'Get a gig. Big Kev at The Rusty Anchor needs a DJ on Thursdays.'); },
-    text: '"Here, listen. My mate Big Kev runs the Rusty Anchor. His Thursday DJ has got too big for his boots. Literally, he bought boots. Go and see Kev. Tell him Darren sent you."\n\nHe taps the side of his nose and vanishes into a cloud of Blue Razz.',
+    enter: (s, g) => { g.flag('kev_intro'); goal(g, 'Get a gig. Big Kev at The King\'s Arms needs a DJ on Thursdays.'); },
+    text: '"Here, listen. My mate Big Kev runs the King\'s Arms. His Thursday DJ has got too big for his boots. Literally, he bought boots. Go and see Kev. Tell him Darren sent you."\n\nHe taps the side of his nose and vanishes into a cloud of Blue Razz.',
     choices: [{ t: 'Your first industry contact', go: 'home' }],
   },
+
+  // ---- Phone Shack ---------------------------------------------------
+  phoneshack: {
+    art: 'map_drizzleton', who: 'dean',
+    text: (s, g) => (!s.flags.met_dean
+      ? 'Phone Shack. Phones, repairs, contracts, and leaning in the doorway in a company fleece, your cousin **Dean**.\n\n"Alright, superstar." He says it the way people say "alright, mate" to a dog that has just been sick. "Still doing the beats? Mum says you\'re doing *jingles* now. For a *vape shop*."\n\n"No shame. Everyone starts somewhere. I started on the till. Now I\'m Team Leader." He taps his badge. It says TEAM LEADER. "There\'s always a polo shirt here with your name on it, cuz. Literally. I had one printed. Just in case."'
+      : g.pick([
+        '"Cuz! Still making the bleeps?" He leans on the doorframe. "We\'ve got targets this month. Screen protectors. I could get you in by Friday."',
+        '"Mum says you played a pub. Nice. We had a *regional* away day. Bowling. I came second."',
+        '"Heard your tune in the car park. Gary from Repairs said it was \'alright\'. That\'s high praise. Gary hates everything."',
+        '"Your polo\'s still in the back, cuz. Just saying. Medium. I guessed."',
+      ])),
+    choices: (s, g) => [
+      { t: '"I\'m doing fine, Dean."', fx: () => { if (!s.flags.met_dean) { g.flag('met_dean'); g.add('soul', 2); } }, go: 'phoneshack_fine' },
+      { t: '📱 Get your cracked screen fixed  (£15, +5 energy: you can finally read your emails)', if: () => !s.flags.screen_fixed, cash: 15, fx: () => { g.flag('screen_fixed'); g.flag('met_dean'); g.add('energy', 5); }, go: 'phoneshack_screen' },
+      { t: 'Walk on, briskly', fx: () => g.flag('met_dean'), go: 'map' },
+    ],
+  },
+  phoneshack_fine: { art: 'map_drizzleton', who: 'dean', text: '"Course you are. Course you are." Dean nods for slightly too long. "Polo\'s there if you need it. No questions. Well. Some questions. Mostly from your mum."\n\nYou walk away with your head held high, and decide that the polo shirt is the single most frightening object in Drizzleton.', choices: [{ t: 'Never wear the polo', go: 'map' }] },
+  phoneshack_screen: { art: 'map_drizzleton', who: 'dean', text: 'Dean fixes the screen himself, in four minutes, with the calm of a surgeon. It is genuinely impressive.\n\n"See? A *skill*," he says. "Pays every month, this. Every single month." He gives you the family discount, which is a 5% surcharge "for the admin".', choices: [{ t: 'Your screen is beautiful', go: 'map' }] },
 
   // ---- Wax Lyrical ---------------------------------------------------
   records: {
@@ -160,8 +181,8 @@ export const act1Scenes = {
   },
   sarah_studio: {
     art: 'records', who: 'sarah', title: 'ACT 2: THE LOCAL SCENE',
-    enter: (s, g) => { g.flag('studio_known'); s.act = 2; g.add('cred', 2); goal(g, 'Go to Soggy Bottom Studios and ask Gaz about the runner job.'); },
-    text: '"I heard about your set at the Anchor. And the jingle. Darren plays it on a loop, I can hear it from here."\n\n"Listen. My mate Gaz runs **Soggy Bottom Studios**, out by the retail park. He needs a runner. It\'s tea and cables and being shouted at, but you\'ll be in a real room with real people making real records. That is how every single person I know got started."\n\n"Tell him I sent you. And whatever he says about the roof, do not go up on the roof."',
+    enter: (s, g) => { g.flag('studio_known'); s.act = 2; g.add('cred', 2); goal(g, 'Go to Drizzleton Studios and ask Mike about the runner job.'); },
+    text: '"I heard about your set at the King\'s Arms. And the jingle. Darren plays it on a loop, I can hear it from here."\n\n"Listen. My mate Mike runs **Drizzleton Studios**, out by the retail park. He needs a runner. It\'s tea and cables and being shouted at, but you\'ll be in a real room with real people making real records. That is how every single person I know got started."\n\n"Tell him I sent you. And whatever he says about the roof, do not go up on the roof."',
     choices: [{ t: 'A real studio!', go: 'records' }],
   },
   sarah_london: {
@@ -196,10 +217,10 @@ export const act1Scenes = {
     ],
   },
 
-  // ---- The Rusty Anchor ----------------------------------------------
+  // ---- The King's Arms ----------------------------------------------
   pub: {
     art: 'pub',
-    text: (s) => 'The Rusty Anchor. A sticky carpet, a fruit machine that plays the first four notes of a song nobody can place, and a DJ booth made from a converted carvery station. You can still see where the gravy went.',
+    text: (s) => 'The King\'s Arms. A sticky carpet, a fruit machine that plays the first four notes of a song nobody can place, and a DJ booth made from a converted carvery station. You can still see where the gravy went.',
     choices: (s, g) => [
       { t: 'Talk to the landlord', go: 'kev' },
       { t: 'Talk to the DJ in the sunglasses', go: 'ego' },
@@ -218,7 +239,7 @@ export const act1Scenes = {
         t: '🎧 Play the Thursday slot  (evening)', if: () => s.flags.kev_intro && g.has('usb'), slots: 1, energy: 25,
         need: () => (thisWeek(s, 'gig_week') ? 'You have already played this week' : null),
         mini: () => ({
-          type: 'gig', venue: 'The Rusty Anchor', rounds: 6, hard: 0, crowd0: 35, level: g.lvl('djing'), tracks: s.tracks, crowdKind: 'pub',
+          type: 'gig', venue: 'The King\'s Arms', rounds: 6, hard: 0, crowd0: 35, level: g.lvl('djing'), tracks: s.tracks, crowdKind: 'pub',
           intro: 'Nine o\'clock. Eleven people, one dog, and Wendy, who is already asking for Whitney. Watch the room and pick what to play next.',
           done: (r) => {
             g.flag('gig_week', s.week); g.count('gigs'); g.xp('djing', 12 + Math.round(r.score / 10));
@@ -309,14 +330,14 @@ export const act1Scenes = {
   brad_signed_ok: { art: 'pub', who: 'brad', text: (s) => `Brad looks at the crossed-out clauses. His lip wobbles.\n\n"You read it. *Nobody* reads it." A pause. "Respect. Honestly. Fine. Twenty percent, thirty days\' notice, and I do my best."\n\nHe shakes your hand for slightly too long and immediately posts a photo of it.\n\n*You have a manager. He is not good, but he is yours, and the contract is clean. Some doors open for people with managers.*`, choices: [{ t: 'What have you done', go: 'pub' }] },
   brad_signed_bad: { art: 'pub', who: 'brad', text: '"BOOM. Signed. We\'re a *family* now."\n\nBrad folds the contract into his jacket very quickly, like a man pocketing a found wallet.\n\n"I\'ll need your online banking login. For synergy. Don\'t worry about it. Don\'t even think about it. Thinking\'s *my* job now."\n\n*You have a manager. You may have missed something in the small print.*', choices: [{ t: 'It is probably fine', go: 'pub' }] },
 
-  // ---- Soggy Bottom Studios -------------------------------------------
+  // ---- Drizzleton Studios -------------------------------------------
   studio: {
-    art: 'studio', who: 'gaz',
+    art: 'studio', who: 'mike',
     text: (s, g) => (!s.flags.met_gaz
-      ? 'Soggy Bottom Studios is a converted carpet warehouse between a trampoline park and a place that sells hot tubs. There is a bucket in the live room. Nobody mentions the bucket.\n\nA man with a mullet and a soldering iron looks up.\n\n"Sarah\'s mate? Right. I\'m **Gaz**. I don\'t need a producer, I need a runner. You make tea, you coil cables, you tell the drummer he sounds great. Do that right and maybe you touch a fader by Christmas."\n\n"Trial first. Tea round. Listen carefully, I\'m only saying it once."'
+      ? 'Drizzleton Studios is a converted carpet warehouse between a trampoline park and a place that sells hot tubs. There is a bucket in the live room. Nobody mentions the bucket.\n\nA man in a beanie, with a soldering iron and a lot of rings, looks up.\n\n"Sarah\'s mate? Right. I\'m **Mike**. I don\'t need a producer, I need a runner. You make tea, you coil cables, you tell the drummer he sounds great. Do that right and maybe you touch a fader by Christmas."\n\n"Trial first. Tea round. Listen carefully, I\'m only saying it once."'
       : !s.flags.studio_hired ? '"Back for another go at the tea? Kettle\'s where you left it. So\'s my disappointment."'
       : s.flags.studio_access ? '"Alright, superstar. Key\'s under the hot tub brochure if you want the live room after hours."'
-      : `"Morning. Kettle\'s on, cables are in a knot, and the singer\'s crying in the car park. Standard." *(Shifts worked: ${g.n('shifts')}/3 before Gaz trusts you with a key.)*`),
+      : `"Morning. Kettle\'s on, cables are in a knot, and the singer\'s crying in the car park. Standard." *(Shifts worked: ${g.n('shifts')}/3 before Mike trusts you with a key.)*`),
     choices: (s, g) => [
       { t: 'Take the tea order', if: () => !s.flags.studio_hired, slots: 1, energy: 10, fx: () => g.flag('met_gaz'), go: 'tea1' },
       {
@@ -330,17 +351,17 @@ export const act1Scenes = {
     ],
   },
   tea1: {
-    art: 'studio', who: 'gaz',
+    art: 'studio', who: 'mike',
     text: '"Right. **Me:** builder\'s tea, two sugars, milk in FIRST. I know. I don\'t care."\n\n"**Delphine**, the singer: hot water and lemon, but take the lemon OUT before you bring it. She says the lemon *watches* her."\n\n"**Animal**, the drummer: anything at all, but in the BIG mug, and only half full. He\'ll spill it. He always spills it. Half full, it lands on the snare. Full, it lands on the desk."\n\n"Got it? Off you go."',
     choices: [{ t: 'Got it. Probably.', go: 'tea2' }],
   },
   tea2: {
     art: 'kitchenette',
     text: 'The studio kitchen. There is one teaspoon, chained to the wall. The kettle contains more limescale than water. A sign says PLEASE WASH YOUR MUG, and under it, in a different pen, *no*.\n\nWhile it boils you read the noticeboard: a bassist seeking a band, a band seeking "a bassist who is not Kevin", and a flyer for something called a Breathwork Rave.\n\nThe kettle clicks. Now, what did he say?',
-    choices: [{ t: 'Make Gaz\'s tea', go: 'tea_gaz' }],
+    choices: [{ t: 'Make Mike\'s tea', go: 'tea_mike' }],
   },
-  tea_gaz: {
-    art: 'kitchenette', text: '**Gaz\'s tea:**',
+  tea_mike: {
+    art: 'kitchenette', text: '**Mike\'s tea:**',
     choices: [
       { t: 'Builder\'s, two sugars, milk in last like a normal person', go: 'tea_del' },
       { t: 'Builder\'s, two sugars, milk in first', fx: (s, g) => g.count('tea_ok'), go: 'tea_del' },
@@ -364,15 +385,15 @@ export const act1Scenes = {
     ],
   },
   tea_result: {
-    art: 'studio', who: 'gaz',
+    art: 'studio', who: 'mike',
     enter: (s, g) => {
       const ok = g.n('tea_ok'); s.counters.tea_ok = 0; s.ctx = { ok };
-      if (ok === 3) { g.flag('studio_hired'); g.add('cred', 2); g.xp('schmooze', 6); goal(g, 'Work shifts at Soggy Bottom. Build your name: commissions, gigs, good tracks.'); }
+      if (ok === 3) { g.flag('studio_hired'); g.add('cred', 2); g.xp('schmooze', 6); goal(g, 'Work shifts at Drizzleton Studios. Build your name: commissions, gigs, good tracks.'); }
     },
     text: (s) => (s.ctx.ok === 3
-      ? 'Gaz sips. Delphine sips, lemon-free and unobserved. Animal knocks his over immediately. It lands on the snare.\n\n"...Huh." Gaz looks at you properly for the first time. "Nobody gets Animal\'s right. Start Monday. **Seventy quid a shift.** Don\'t touch the bucket."'
-      : s.ctx.ok === 2 ? 'It nearly works. Then somebody takes a sip of the wrong one and the room goes very quiet.\n\n"Close," says Gaz. "Close gets you a job at a different studio. Come back next week and *listen* this time."'
-      : 'Delphine has locked herself in the vocal booth because the lemon looked at her. Animal\'s tea is inside the mixing desk. Gaz is drinking his with the expression of a man reviewing his life choices.\n\n"Come back next week," he says. "Bring a notebook."'),
+      ? 'Mike sips. Delphine sips, lemon-free and unobserved. Animal knocks his over immediately. It lands on the snare.\n\n"...Huh." Mike looks at you properly for the first time. "Nobody gets Animal\'s right. Start Monday. **Seventy quid a shift.** Don\'t touch the bucket."'
+      : s.ctx.ok === 2 ? 'It nearly works. Then somebody takes a sip of the wrong one and the room goes very quiet.\n\n"Close," says Mike. "Close gets you a job at a different studio. Come back next week and *listen* this time."'
+      : 'Delphine has locked herself in the vocal booth because the lemon looked at her. Animal\'s tea is inside the mixing desk. Mike is drinking his with the expression of a man reviewing his life choices.\n\n"Come back next week," he says. "Bring a notebook."'),
     choices: [{ t: 'Right', go: 'studio' }],
   },
   shift_mc: {
@@ -392,25 +413,25 @@ export const act1Scenes = {
   shift_chad: {
     art: 'studio', who: 'chad',
     enter: (s, g) => g.flag('met_chad'),
-    text: 'A Range Rover the size of a chapel pulls into the car park. Out steps a man in a cravat who looks at Soggy Bottom Studios the way you would look at a verruca.\n\n"**Chad Wellington-Smythe.** Megalith Records. A-and-R." He does not shake hands; he sort of presents his. "I\'m here to hear a band. I\'m told they are *raw*. I do hope it washes off."\n\nHe notices you holding a mop. "And you are? No, don\'t tell me, I shan\'t retain it. If you are ever in London..." He hands you nothing. "...don\'t."',
+    text: 'A Range Rover the size of a chapel pulls into the car park. Out steps a man in a cravat who looks at Drizzleton Studios the way you would look at a verruca.\n\n"**Chad Wellington-Smythe.** Megalith Records. A-and-R." He does not shake hands; he sort of presents his. "I\'m here to hear a band. I\'m told they are *raw*. I do hope it washes off."\n\nHe notices you holding a mop. "And you are? No, don\'t tell me, I shan\'t retain it. If you are ever in London..." He hands you nothing. "...don\'t."',
     choices: [
       { t: 'Offer him a tea', go: 'shift_chad2' },
       { t: 'Mop pointedly near his shoes', fx: (s, g) => g.add('soul', 2), go: 'shift_chad2' },
     ],
   },
-  shift_chad2: { art: 'studio', who: 'gaz', text: 'Chad listens to the band for one verse, says "charming, like a car boot sale" and leaves.\n\nGaz watches the Range Rover go. "That man signed four acts off this desk. Dropped three before the album came out. The fourth owes him money for the rest of her life."\n\n"If you ever sit across a table from him: read *everything*."', choices: [{ t: 'Noted', go: 'studio' }] },
+  shift_chad2: { art: 'studio', who: 'mike', text: 'Chad listens to the band for one verse, says "charming, like a car boot sale" and leaves.\n\nGaz watches the Range Rover go. "That man signed four acts off this desk. Dropped three before the album came out. The fourth owes him money for the rest of her life."\n\n"If you ever sit across a table from him: read *everything*."', choices: [{ t: 'Noted', go: 'studio' }] },
   shift_key: {
-    art: 'studio', who: 'gaz',
+    art: 'studio', who: 'mike',
     enter: (s, g) => { g.flag('studio_access'); g.add('cred', 2); },
     text: 'End of your third shift. You have fixed a patch bay, talked a guitarist down from a ninth overdub and found out what is in the bucket (rain; the roof; do not go on the roof).\n\nGaz tosses you a key on a hot tub keyring.\n\n"Live room\'s free after ten most nights. Proper monitors. Proper desk. Don\'t eat in there."\n\n*Studio access: +3 to every beat you make while you are in Drizzleton.*',
     choices: [{ t: 'A key! To a studio!', go: 'studio' }],
   },
   shift_generic: {
-    art: 'studio', who: 'gaz',
+    art: 'studio', who: 'mike',
     text: (s, g) => g.pick([
       'A long shift. A metal band records eleven takes of a song called "Wrath of the Ring Road". You learn where to put a microphone so the guitarist stops complaining. (Anywhere. Then tell him you moved it.)',
       'You spend the day editing a podcast for a man who says "um" every four seconds. You remove nine hundred "ums". The episode is now six minutes long.',
-      'A folk duo break up mid-session, then get back together, then break up again during the playback. Gaz bills them for all three.',
+      'A folk duo break up mid-session, then get back together, then break up again during the playback. Mike bills them for all three.',
       'Animal has brought a second drum kit. Nobody asked him to. You mic all of it. Your mixing is definitely improving.',
     ]),
     choices: [{ t: 'Seventy quid is seventy quid', go: 'studio' }],
@@ -419,7 +440,7 @@ export const act1Scenes = {
     art: 'studio', who: 'karen',
     text: (s, g) => (g.has('lawyer_card')
       ? '"Still solvent? Good. Keep your receipts. All of them. I mean it. Even that one."'
-      : '"Karen. Accounts. I do Gaz\'s books, which is like doing a jigsaw someone has eaten."\n\nShe peers at you over her glasses.\n\n"You\'re new. You\'ll be offered a contract soon, they always are. When it happens, the trick is this: they hide the bad clause next to a boring one, so you nod off before you reach it."\n\nShe hands you a card. "Wave that at them. It makes them nervous."\n\n*With Karen\'s card, two of the traps in any contract will be marked for you.*'),
+      : '"Karen. Accounts. I do Mike\'s books, which is like doing a jigsaw someone has eaten."\n\nShe peers at you over her glasses.\n\n"You\'re new. You\'ll be offered a contract soon, they always are. When it happens, the trick is this: they hide the bad clause next to a boring one, so you nod off before you reach it."\n\nShe hands you a card. "Wave that at them. It makes them nervous."\n\n*With Karen\'s card, two of the traps in any contract will be marked for you.*'),
     choices: [{ t: 'Thank her', fx: (s, g) => { if (!g.has('lawyer_card')) { g.give('lawyer_card'); g.xp('schmooze', 5); } }, go: 'studio' }],
   },
 };
