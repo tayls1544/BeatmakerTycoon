@@ -60,19 +60,19 @@ export async function walkthrough(skill = 1, seed = 1, log = () => {}) {
   for (let guard = 0; guard < 80 && !ended(); guard++) {
     const f = s().flags; const st = s();
     // ---- story steps, in order ----
-    if (!f.met_darren) { await go(/Vape Nation/); await pick(/Forty quid/); await home(); }
+    if (!f.met_darren) { await go(/Vape Planet/); await pick(/Forty quid/); await home(); }
     if (!f.met_sarah) { await go(/Wax Lyrical/); await pick(/woman/); await home(); }
     if (st.jobs.some((j) => j.id === 'vape_jingle')) await work();
     if (!g.has('usb')) await jam('House');
-    if (f.kev_intro && g.has('usb') && st.city === 'drizzleton' && f.gig_week !== st.week && st.slots > 0 && (await energyFor(25))) { await go(/Rusty Anchor/); await pick(/landlord/); await tryPick(/Thursday slot/); await home(); }
+    if (f.kev_intro && g.has('usb') && st.city === 'drizzleton' && f.gig_week !== st.week && st.slots > 0 && (await energyFor(25))) { await go(/King.s Arms/); await pick(/landlord/); await tryPick(/Thursday slot/); await home(); }
     if (!f.studio_known && st.doneJobs.includes('vape_jingle') && g.n('gigs') >= 1) { await go(/Wax Lyrical/); await pick(/woman/); await home(); if (first('act2')) mark('→ ACT 2'); }
-    if (f.brad_waiting && !f.brad_done && st.city === 'drizzleton') { await go(/Rusty Anchor/); if (await tryPick(/headset/)) await pick(/Read the contract/); await home(); }
-    if (f.ego_jealous && !f.ego_offer && st.city === 'drizzleton') { await go(/Rusty Anchor/); await pick(/sunglasses/); await tryPick(/My name goes/); await home(); }
+    if (f.brad_waiting && !f.brad_done && st.city === 'drizzleton') { await go(/King.s Arms/); if (await tryPick(/headset/)) await pick(/Read the contract/); await home(); }
+    if (f.ego_jealous && !f.ego_offer && st.city === 'drizzleton') { await go(/King.s Arms/); await pick(/sunglasses/); await tryPick(/My name goes/); await home(); }
     if (f.studio_known && !f.studio_hired && st.city === 'drizzleton' && st.slots > 0) {
-      await go(/Soggy Bottom/); if (await tryPick(/tea order/)) { await pick(/Got it/); await pick(/Make Gaz/); await pick(/milk in first/); await pick(/dunked then removed/); await pick(/Big mug, half full/); } await home();
+      await go(/Drizzleton Studios/); if (await tryPick(/tea order/)) { await pick(/Got it/); await pick(/Make Mike/); await pick(/milk in first/); await pick(/dunked then removed/); await pick(/Big mug, half full/); } await home();
     }
-    if (f.studio_hired && st.city === 'drizzleton' && g.n('shifts') < 3 && s().slots >= 2 && (await energyFor(30)) && s().slots >= 2) { await go(/Soggy Bottom/); await tryPick(/Work a shift/); await home(); }
-    if (f.studio_hired && g.n('shifts') >= 2 && !g.has('lawyer_card') && st.city === 'drizzleton') { await go(/Soggy Bottom/); if (await tryPick(/books/)) await pick(/Thank her/); await home(); }
+    if (f.studio_hired && st.city === 'drizzleton' && g.n('shifts') < 3 && s().slots >= 2 && (await energyFor(30)) && s().slots >= 2) { await go(/Drizzleton Studios/); await tryPick(/Work a shift/); await home(); }
+    if (f.studio_hired && g.n('shifts') >= 2 && !g.has('lawyer_card') && st.city === 'drizzleton') { await go(/Drizzleton Studios/); if (await tryPick(/books/)) await pick(/Thank her/); await home(); }
     if (st.city === 'drizzleton' && !f.london) { for (const it of [/Backup drive/, /cooling pad/, /Proper headphones/, /MIDI keyboard/, /Studio monitors/]) await buy(/Cash Regrettors/, it, 160); }
     if (f.studio_known && !f.london && st.cred >= 30 && g.best() >= 68 && st.city === 'drizzleton') { await go(/Wax Lyrical/); await pick(/woman/); await home(); }
     if (f.london && !f.moved_london) { await home(); await pick(/talk to Mum/); await tryPick(/moving to London/); await home(); if (s().cash >= 100) { await fly('london'); if (first('act3')) mark('→ ACT 3 (London)'); } }

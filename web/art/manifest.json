@@ -1,0 +1,37 @@
+{
+  "_about": "Scene images and their clickable hotspots. x, y, w, h are percentages of the image. 'choice' is matched (case-insensitive) against the scene's current choices; 'labelled' means the label is already painted into the image, so the game draws no chip of its own. Replace an image with a new one of the same name and adjust its hotspots here.",
+  "scenes": {
+    "bedroom": { "file": "bedroom.webp", "labelled": true, "hotspots": [
+      { "label": "Computer", "x": 14, "y": 30, "w": 24, "h": 34, "choice": "Make a beat" },
+      { "label": "Bed", "x": 0, "y": 72, "w": 26, "h": 28, "choice": "lie down" },
+      { "label": "Door", "x": 80, "y": 52, "w": 20, "h": 34, "choice": "Go out" },
+      { "label": "The Plan", "x": 80, "y": 0, "w": 18, "h": 48, "action": "goal" },
+      { "label": "Window", "x": 47, "y": 0, "w": 30, "h": 36, "choice": "Call it a week" }
+    ] },
+    "kitchen": { "file": "kitchen.webp", "labelled": true, "hotspots": [
+      { "label": "Tea", "x": 62, "y": 36, "w": 22, "h": 26, "choice": "tea" },
+      { "label": "Mum", "x": 24, "y": 4, "w": 34, "h": 82, "choice": "borrow|moving to London|Hug your mum" },
+      { "label": "Back upstairs", "x": 72, "y": 62, "w": 28, "h": 38, "choice": "Back upstairs" }
+    ] },
+    "map_drizzleton": { "file": "map_drizzleton.webp", "labelled": true, "hotspots": [
+      { "label": "Phone Shack", "x": 0, "y": 8, "w": 28, "h": 88, "choice": "Phone Shack" },
+      { "label": "Vape Shop", "x": 30, "y": 8, "w": 28, "h": 62, "choice": "Vape Planet" },
+      { "label": "The King's Arms", "x": 60, "y": 12, "w": 24, "h": 60, "choice": "King's Arms" },
+      { "label": "Bus Stop", "x": 78, "y": 70, "w": 22, "h": 30, "choice": "Leave town" }
+    ] },
+    "vape": { "file": "vape.webp", "labelled": true, "hotspots": [
+      { "label": "Vape Shop Owner", "x": 8, "y": 18, "w": 56, "h": 82, "choice": "Forty quid|Tropical Thunder" }
+    ] },
+    "pub": { "file": "pub.webp", "labelled": true, "hotspots": [
+      { "label": "Bar", "x": 0, "y": 0, "w": 44, "h": 70, "choice": "landlord" },
+      { "label": "DJ Booth", "x": 34, "y": 72, "w": 66, "h": 28, "choice": "Thursday slot|DJ in the sunglasses" },
+      { "label": "Man in a headset", "x": 50, "y": 10, "w": 30, "h": 55, "choice": "headset" }
+    ] },
+    "studio": { "file": "studio.webp", "labelled": true, "hotspots": [
+      { "label": "Mike", "x": 16, "y": 30, "w": 40, "h": 70, "choice": "tea order|Work a shift" },
+      { "label": "Live Room", "x": 50, "y": 4, "w": 38, "h": 52, "choice": "Work a shift" },
+      { "label": "Tea run", "x": 86, "y": 44, "w": 14, "h": 38, "choice": "tea order|books" }
+    ] }
+  },
+  "portraits": ["you", "mum", "dean", "darren", "mike"]
+}

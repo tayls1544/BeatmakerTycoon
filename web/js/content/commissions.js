@@ -8,14 +8,14 @@ const FOUR = [0, 4, 8, 12];
 export const jobs = {
   // ---- story jobs ----------------------------------------------------
   vape_jingle: {
-    title: 'Vape Nation jingle', client: 'darren', genre: 'house', pay: 40, weeks: 3, pass: 45, cred: 1, explicit: true,
+    title: 'Vape Planet jingle', client: 'darren', genre: 'house', pay: 40, weeks: 3, pass: 45, cred: 1, explicit: true,
     rules: { kick: { req: [0, 8] }, snare: { req: [4, 12] }, hat: { none: true }, stab: { req: [0, 3, 6] } },
     lines: [
       'Darren has written the brief on a receipt:',
       '• Kick on 1 and 9. "Like a heartbeat. A vaper\'s heartbeat."',
       '• Clap on 5 and 13.',
       '• NO hi-hats. "They sound like a leak."',
-      '• Synth on 1, 4 and 7. "The three notes of Vape Nation."',
+      '• Synth on 1, 4 and 7. "The three notes of Vape Planet."',
       '• Bass: "whatever, mate".',
     ],
     great: 'Mate. MATE. That is the sound of flavour. I played it to a customer and he bought a second vape for his other hand. Here, extra tenner, and take a Blue Razz Ice for the road.',

@@ -19,7 +19,16 @@ export function rich(text) {
   return esc(text).split(/\n\n+/).map((para) => `<p>${para.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>')}</p>`).join('');
 }
 
+// Filled in at boot from art/manifest.json: which scenes and portraits have image files.
+export const artManifest = { scenes: {}, portraits: [] };
+
 export function portraitFor(charId, g) {
   const ch = g.content.chars[charId];
-  return el('div', { class: 'portrait', html: portrait(ch), title: ch ? ch.name : '' });
+  const box = el('div', { class: 'portrait', title: ch ? ch.name : '' });
+  if (artManifest.portraits.includes(charId)) {
+    const img = el('img', { src: `art/portraits/${charId}.webp`, alt: ch ? ch.name : '' });
+    img.onerror = () => { box.innerHTML = portrait(ch); };
+    box.append(img);
+  } else box.innerHTML = portrait(ch);
+  return box;
 }
